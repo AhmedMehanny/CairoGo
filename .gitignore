@@ -1,3 +1,4 @@
 CairoGo_pack_v16/*.csv
 F_v16/*.csv
 CairoGo_common/reviews/*.csv
+.venv/
