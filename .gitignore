@@ -2,3 +2,28 @@ CairoGo_pack_v16/*.csv
 F_v16/*.csv
 CairoGo_common/reviews/*.csv
 .venv/
+
+
+# Local Python environment
+.venv/
+venv/
+
+# Raw project datasets - keep local, do not commit
+CairoGo_pack_v16/*.csv
+F_v16/*.csv
+CairoGo_common/reviews/*.csv
+
+# Python generated files
+__pycache__/
+*.py[cod]
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Environment variables and secrets
+.env
+.env.*
+
+# OS generated files
+.DS_Store
+Thumbs.db
