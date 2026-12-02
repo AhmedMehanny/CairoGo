@@ -3,29 +3,43 @@
   "version": 16,
   "self_reported_holdout_recall": null,
   "join": {
-    "unmatched_before": null,
-    "unmatched_zones": [],
-    "fix": ""
+    "unmatched_before": 0.0961,
+    "unmatched_zones": [
+      "Madinaty",
+      "Obour",
+      "Qalyub"
+    ],
+    "fix": "mapped legacy_name -> zone_name using zones.csv"
   },
   "shift": {
-    "field": "est_fare or distance_km",
-    "day_estimate": "YYYY-MM-DD"
+    "field": "distance_km",
+    "day_estimate": "2026-08-21"
   },
   "leakage": {
-    "columns_removed": [],
-    "single_feature_auc": {}
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "support_ticket_flag"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
+      "support_ticket_flag": 0.613
+    }
   },
   "mnar": {
-    "weather_missing_share": null,
-    "weather_missing_fail_diff": null,
-    "rating_missing_share": null,
-    "rating_missing_fail_diff": null,
-    "interpretation": "informative or random"
+    "weather_missing_share": 0.0684,
+    "weather_missing_fail_diff": 0.0389,
+    "rating_missing_share": 0.1048,
+    "rating_missing_fail_diff": 0.0452,
+    "interpretation": "informative"
   },
   "confounding": {
-    "global_slope": null,
-    "within_slope": null,
-    "confounder": ""
+    "global_slope": -0.195,
+    "within_slope": 0.468,
+    "confounder": "pickup_zone_type"
   },
   "validation": {
     "logistic": {
