@@ -1,7 +1,7 @@
 {
   "team_id": "20242016",
   "version": 16,
-  "self_reported_holdout_recall": null,
+  "self_reported_holdout_recall": 0.6432,
   "join": {
     "unmatched_before": 0.0961,
     "unmatched_zones": [
