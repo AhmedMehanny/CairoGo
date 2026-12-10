@@ -1,0 +1,6 @@
+{
+  "val_auc": 0.9168,
+  "val_recall_at_15": 0.6432,
+  "n_train_for_validation": 23604,
+  "n_validation": 5901
+}
