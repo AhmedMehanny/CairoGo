@@ -28,6 +28,54 @@
             "fare_final": 1.0,
             "support_ticket_flag": 0.613
         }
+  "team_id": "20242016",
+  "version": 16,
+  "self_reported_holdout_recall": 0.6432,
+  "join": {
+    "unmatched_before": 0.0961,
+    "unmatched_zones": [
+      "Madinaty",
+      "Obour",
+      "Qalyub"
+    ],
+    "fix": "mapped legacy_name -> zone_name using zones.csv"
+  },
+  "shift": {
+    "field": "distance_km",
+    "day_estimate": "2026-08-21"
+  },
+  "leakage": {
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "support_ticket_flag"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
+      "support_ticket_flag": 0.613
+    }
+  },
+  "mnar": {
+    "weather_missing_share": 0.0684,
+    "weather_missing_fail_diff": 0.0389,
+    "rating_missing_share": 0.1048,
+    "rating_missing_fail_diff": 0.0452,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.195,
+    "within_slope": 0.468,
+    "confounder": "pickup_zone_type"
+  },
+  "validation": {
+    "logistic": {
+      "auc": null,
+      "recall_at_15": null,
+      "brier": null,
+      "cost": null
     },
     "mnar": {
         "weather_missing_share": 0.0684,
@@ -94,6 +142,71 @@
         "Cluster 1 — Night-Time Customers: 928 customers (17.69%), with 86.0% of requests occurring at night and the highest customer failure rate at 30.6%.",
         "Cluster 2 — Higher-Fare Customers: 1,321 customers (25.18%), with the highest average estimated fare of 139.47, the lowest cash share of 13.1%, and the lowest failure rate of 14.8%.",
         "Cluster 3 — Cash-Oriented Occasional Customers: 1,158 customers (22.07%), averaging 2.31 trips per customer, with a cash-payment share of 86.9%."
+      "auc": 0.8314,
+      "recall_at_15": 0.4633,
+      "brier": 0.1192,
+      "cost": 0.3959
+    },
+    "nn": {
+      "auc": null,
+      "recall_at_15": null,
+      "hidden_layers": [],
+      "early_stopping": null
+    }
+  },
+  "knn_scaling": "scaled or unscaled",
+  "investigation": {
+    "recall_before_fix": null,
+    "recall_after_fix": null
+  },
+  "local_k": {
+    "k_selected_on": "train_only",
+    "n_resamples": 5,
+    "delta_cost_mean": 0.0408,
+    "delta_cost_std": 0.0187,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "midtown": 34.16,
+      "airport": 31.65,
+      "new_city": 29.14,
+      "suburb": 27.17,
+      "downtown": 26.44
+    },
+    "failure_case_trip_ids": [
+      121364,
+      121446,
+      122162
+    ],
+    "failure_reasons": [
+      "This midtown request from Mohandessin (5.0 km, surge 1.8, ETA 11 min, weather clear) failed (driver rejected) but Local-k gave p_fail 0.00, because its 3 nearest training trips all completed (labels 0/0/0, consensus 0.00, 0.00, 0.00, k_i = 10/15/15); the failure came from a decision made after the request, which the request-time features cannot see.",
+      "This new_city request from New Cairo (11.6 km, surge 1.0, ETA 6 min, weather clear) failed (driver cancelled) but Local-k gave p_fail 0.00, because its 3 nearest training trips all completed (labels 0/0/0, consensus 0.00, 0.00, 0.00, k_i = 5/10/5); the failure came from a decision made after the request, which the request-time features cannot see.",
+      "This new_city request from Madinaty District (17.0 km, surge 1.1, ETA 3 min, weather clear) completed but Local-k gave p_fail 1.00, because its 3 nearest training trips had labels 1/1/1 and consensus 1.00, 1.00, 1.00 (k_i = 5/5/10); with only r = 3 neighbours one risky-looking pocket of training data turns this normal request into a confident false alarm."
+    ]
+  },
+  "segment_interpretations": {
+    "0": "one sentence of at least 8 words with the numbers that justify it"
+  },
+  "review_disagreements": [
+    {
+      "review_id": null,
+      "nb_pred": "",
+      "svm_pred": "",
+      "why": ""
+    }
+  ],
+  "nn_scaling": {
+    "auc_scaled": null,
+    "auc_unscaled": null
+  },
+  "nn_decision": "deploy or do_not_deploy",
+  "segmentation": {
+    "method": "kmeans",
+    "k": 4,
+    "features": [
+      "log_trips",
+      "mean_fare",
+      "night_share",
+      "cash_share"
     ],
     "review_disagreements": [
         {
@@ -218,4 +331,6 @@
             "worst_group": ""
         }
     }
+}
+  }
 }

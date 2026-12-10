@@ -1,17 +1,22 @@
-CairoGo_pack_v16/*.csv
-F_v16/*.csv
-CairoGo_common/reviews/*.csv
-.venv/
-
-
 # Local Python environment
 .venv/
 venv/
 
 # Raw project datasets - keep local, do not commit
+/trips.csv
+/recent_labelled.csv
+/holdout_inputs.csv
+/customers.csv
+/drivers.csv
+/zones.csv
 CairoGo_pack_v16/*.csv
 F_v16/*.csv
 CairoGo_common/reviews/*.csv
+
+# Temporary test outputs
+test_out.csv
+edge_*.csv
+check.csv
 
 # Python generated files
 __pycache__/
