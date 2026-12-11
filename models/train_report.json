@@ -1,6 +1,7 @@
 {
   "val_auc": 0.9168,
-  "val_recall_at_15": 0.6432,
+  "val_recall_at_15": 0.644,
   "n_train_for_validation": 23604,
-  "n_validation": 5901
+  "n_validation": 5901,
+  "sklearn_version": "1.8.0"
 }

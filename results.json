@@ -1,7 +1,7 @@
 {
     "team_id": "20242016",
     "version": 16,
-    "self_reported_holdout_recall": null,
+    "self_reported_holdout_recall": 0.644,
     "join": {
         "unmatched_before": 0.0961,
         "unmatched_zones": [
@@ -43,23 +43,23 @@
     },
     "validation": {
         "logistic": {
-            "auc": null,
-            "recall_at_15": null,
-            "brier": null,
-            "cost": null
+            "auc": 0.8232,
+            "recall_at_15": 0.3614,
+            "brier": 0.1772,
+            "cost": 0.5443
         },
         "hgb": {
-            "auc": null,
-            "recall_at_15": null,
-            "brier": null,
-            "cost": null
+            "auc": 0.9196,
+            "recall_at_15": 0.6136,
+            "brier": 0.0773,
+            "cost": 0.2571
         },
         "knn_fixed": {
-            "k": null,
-            "auc": null,
-            "recall_at_15": null,
-            "brier": null,
-            "cost": null
+            "k": 15,
+            "auc": 0.8556,
+            "recall_at_15": 0.5242,
+            "brier": 0.1091,
+            "cost": 0.397
         },
         "local_k": {
             "auc": 0.8314,
@@ -68,16 +68,19 @@
             "cost": 0.3959
         },
         "nn": {
-            "auc": null,
-            "recall_at_15": null,
-            "hidden_layers": [],
-            "early_stopping": null
+            "auc": 0.9004,
+            "recall_at_15": 0.5877,
+            "hidden_layers": [
+                64,
+                32
+            ],
+            "early_stopping": true
         }
     },
-    "knn_scaling": "scaled or unscaled",
+    "knn_scaling": "scaled",
     "investigation": {
-        "recall_before_fix": null,
-        "recall_after_fix": null
+        "recall_before_fix": 0.2696078431372549,
+        "recall_after_fix": 0.673202614379085
     },
     "local_k": {
         "k_selected_on": "train_only",
@@ -88,7 +91,7 @@
         "mean_k_by_zone_type": {
             "midtown": 34.16,
             "airport": 31.65,
-            "new_city": 29.14,
+            "new_city": 29.13,
             "suburb": 27.17,
             "downtown": 26.44
         },
@@ -98,17 +101,17 @@
             122162
         ],
         "failure_reasons": [
-            "This midtown request from Mohandessin (5.0 km, surge 1.8, ETA 11 min, weather clear) failed (driver rejected) but Local-k gave p_fail 0.00, because its 3 nearest training trips all completed (labels 0/0/0, consensus 0.00, 0.00, 0.00, k_i = 10/15/15); the failure came from a decision made after the request, which the request-time features cannot see.",
-            "This new_city request from New Cairo (11.6 km, surge 1.0, ETA 6 min, weather clear) failed (driver cancelled) but Local-k gave p_fail 0.00, because its 3 nearest training trips all completed (labels 0/0/0, consensus 0.00, 0.00, 0.00, k_i = 5/10/5); the failure came from a decision made after the request, which the request-time features cannot see.",
-            "This new_city request from Madinaty District (17.0 km, surge 1.1, ETA 3 min, weather clear) completed but Local-k gave p_fail 1.00, because its 3 nearest training trips had labels 1/1/1 and consensus 1.00, 1.00, 1.00 (k_i = 5/5/10); with only r = 3 neighbours one risky-looking pocket of training data turns this normal request into a confident false alarm."
+            "Trip 121364 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 10/15/15). This small neighborhood contained no failure signal for this request.",
+            "Trip 121446 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 5/10/5). This small neighborhood contained no failure signal for this request.",
+            "Trip 122162 was a false alarm: Local-k assigned p_fail 1.00, while all three nearest training labels were 1/1/1 (consensus 1.00, 1.00, 1.00, k_i = 5/5/10). Three neighbors can make a small risky pocket look decisive."
         ]
     },
-    "segment_interpretations": [
-        "Frequent Regular Customers: 1,839 customers (35.06%), averaging 8.73 requests and an estimated fare of 97.54, with 7.6% of requests occurring at night.",
-        "Night-Time Customers: 928 customers (17.69%), with 86.0% of requests occurring at night and the highest customer failure rate of 30.6%.",
-        "Premium Non-Cash Customers: 1,321 customers (25.18%), with the highest average estimated fare of 139.47, the lowest cash-payment share of 13.1%, and the lowest failure rate of 14.8%.",
-        "Cash-Dominant Occasional Customers: 1,158 customers (22.07%), averaging 2.31 requests, with 86.9% of requests paid using cash."
-    ],
+    "segment_interpretations": {
+        "0": "Frequent Regular Customers: 1,839 customers (35.06%), averaging 8.73 requests and an estimated fare of 97.54, with 7.6% of requests occurring at night.",
+        "1": "Night-Time Customers: 928 customers (17.69%), with 86.0% of requests occurring at night and the highest customer failure rate of 30.6%.",
+        "2": "Premium Non-Cash Customers: 1,321 customers (25.18%), with the highest average estimated fare of 139.47, the lowest cash-payment share of 13.1%, and the lowest failure rate of 14.8%.",
+        "3": "Cash-Dominant Occasional Customers: 1,158 customers (22.07%), averaging 2.31 requests, with 86.9% of requests paid using cash."
+    },
     "review_disagreements": [
         {
             "review_id": "56a453a55f",
@@ -160,10 +163,10 @@
         }
     ],
     "nn_scaling": {
-        "auc_scaled": null,
-        "auc_unscaled": null
+        "auc_scaled": 0.9004,
+        "auc_unscaled": 0.9002
     },
-    "nn_decision": "deploy or do_not_deploy",
+    "nn_decision": "do_not_deploy",
     "segmentation": {
         "method": "kmeans",
         "k": 4,
