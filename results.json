@@ -1,238 +1,238 @@
 {
-    "team_id": "20242016",
-    "version": 16,
-    "self_reported_holdout_recall": 0.644,
-    "join": {
-        "unmatched_before": 0.0961,
-        "unmatched_zones": [
-            "Madinaty",
-            "Obour",
-            "Qalyub"
-        ],
-        "fix": "mapped legacy_name -> zone_name using zones.csv"
+  "team_id": "20242016",
+  "version": 16,
+  "self_reported_holdout_recall": 0.644,
+  "join": {
+    "unmatched_before": 0.0961,
+    "unmatched_zones": [
+      "Madinaty",
+      "Obour",
+      "Qalyub"
+    ],
+    "fix": "mapped legacy_name -> zone_name using zones.csv"
+  },
+  "shift": {
+    "field": "distance_km",
+    "day_estimate": "2026-08-21"
+  },
+  "leakage": {
+    "columns_removed": [
+      "actual_trip_time_min",
+      "cancel_reason",
+      "fare_final",
+      "support_ticket_flag"
+    ],
+    "single_feature_auc": {
+      "actual_trip_time_min": 1.0,
+      "cancel_reason": 1.0,
+      "fare_final": 1.0,
+      "support_ticket_flag": 0.613
+    }
+  },
+  "mnar": {
+    "weather_missing_share": 0.0684,
+    "weather_missing_fail_diff": 0.0389,
+    "rating_missing_share": 0.1048,
+    "rating_missing_fail_diff": 0.0452,
+    "interpretation": "informative"
+  },
+  "confounding": {
+    "global_slope": -0.195,
+    "within_slope": 0.468,
+    "confounder": "pickup_zone_type"
+  },
+  "validation": {
+    "logistic": {
+      "auc": 0.8232,
+      "recall_at_15": 0.3614,
+      "brier": 0.1772,
+      "cost": 0.5443
     },
-    "shift": {
-        "field": "distance_km",
-        "day_estimate": "2026-08-21"
+    "hgb": {
+      "auc": 0.9184,
+      "recall_at_15": 0.6163,
+      "brier": 0.0777,
+      "cost": 0.2594
     },
-    "leakage": {
-        "columns_removed": [
-            "actual_trip_time_min",
-            "cancel_reason",
-            "fare_final",
-            "support_ticket_flag"
-        ],
-        "single_feature_auc": {
-            "actual_trip_time_min": 1.0,
-            "cancel_reason": 1.0,
-            "fare_final": 1.0,
-            "support_ticket_flag": 0.613
-        }
-    },
-    "mnar": {
-        "weather_missing_share": 0.0684,
-        "weather_missing_fail_diff": 0.0389,
-        "rating_missing_share": 0.1048,
-        "rating_missing_fail_diff": 0.0452,
-        "interpretation": "informative"
-    },
-    "confounding": {
-        "global_slope": -0.195,
-        "within_slope": 0.468,
-        "confounder": "pickup_zone_type"
-    },
-    "validation": {
-        "logistic": {
-            "auc": 0.8232,
-            "recall_at_15": 0.3614,
-            "brier": 0.1772,
-            "cost": 0.5443
-        },
-        "hgb": {
-            "auc": 0.9196,
-            "recall_at_15": 0.6136,
-            "brier": 0.0773,
-            "cost": 0.2571
-        },
-        "knn_fixed": {
-            "k": 15,
-            "auc": 0.8556,
-            "recall_at_15": 0.5242,
-            "brier": 0.1091,
-            "cost": 0.397
-        },
-        "local_k": {
-            "auc": 0.8314,
-            "recall_at_15": 0.4633,
-            "brier": 0.1192,
-            "cost": 0.3959
-        },
-        "nn": {
-            "auc": 0.9004,
-            "recall_at_15": 0.5877,
-            "hidden_layers": [
-                64,
-                32
-            ],
-            "early_stopping": true
-        }
-    },
-    "knn_scaling": "scaled",
-    "investigation": {
-        "recall_before_fix": 0.2696078431372549,
-        "recall_after_fix": 0.673202614379085
+    "knn_fixed": {
+      "k": 15,
+      "auc": 0.8556,
+      "recall_at_15": 0.5242,
+      "brier": 0.1091,
+      "cost": 0.397
     },
     "local_k": {
-        "k_selected_on": "train_only",
-        "n_resamples": 5,
-        "delta_cost_mean": 0.0408,
-        "delta_cost_std": 0.0187,
-        "claim": "worse",
-        "mean_k_by_zone_type": {
-            "midtown": 34.16,
-            "airport": 31.65,
-            "new_city": 29.13,
-            "suburb": 27.17,
-            "downtown": 26.44
-        },
-        "failure_case_trip_ids": [
-            121364,
-            121446,
-            122162
-        ],
-        "failure_reasons": [
-            "Trip 121364 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 10/15/15). This small neighborhood contained no failure signal for this request.",
-            "Trip 121446 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 5/10/5). This small neighborhood contained no failure signal for this request.",
-            "Trip 122162 was a false alarm: Local-k assigned p_fail 1.00, while all three nearest training labels were 1/1/1 (consensus 1.00, 1.00, 1.00, k_i = 5/5/10). Three neighbors can make a small risky pocket look decisive."
-        ]
+      "auc": 0.8314,
+      "recall_at_15": 0.4633,
+      "brier": 0.1192,
+      "cost": 0.3959
     },
-    "segment_interpretations": {
-        "0": "Frequent Regular Customers: 1,839 customers (35.06%), averaging 8.73 requests and an estimated fare of 97.54, with 7.6% of requests occurring at night.",
-        "1": "Night-Time Customers: 928 customers (17.69%), with 86.0% of requests occurring at night and the highest customer failure rate of 30.6%.",
-        "2": "Premium Non-Cash Customers: 1,321 customers (25.18%), with the highest average estimated fare of 139.47, the lowest cash-payment share of 13.1%, and the lowest failure rate of 14.8%.",
-        "3": "Cash-Dominant Occasional Customers: 1,158 customers (22.07%), averaging 2.31 requests, with 86.9% of requests paid using cash."
-    },
-    "review_disagreements": [
-        {
-            "review_id": "56a453a55f",
-            "nb_pred": "Bad",
-            "svm_pred": "Very bad",
-            "why": "Both models detect strong dissatisfaction, but the SVM gives more weight to emphatic negative expressions such as gross, stale, and disappointment."
-        },
-        {
-            "review_id": "3b5e64d9d5",
-            "nb_pred": "Excellent",
-            "svm_pred": "Very good",
-            "why": "The review is strongly positive overall, although minor complaints about the bike rack and beer selection may justify a slightly lower rating."
-        },
-        {
-            "review_id": "82e8a98b60",
-            "nb_pred": "Very good",
-            "svm_pred": "Excellent",
-            "why": "Repeated praise for tasty food and friendly staff creates strong positive sentiment, making the distinction between the two highest ratings difficult."
-        },
-        {
-            "review_id": "12a0695021",
-            "nb_pred": "Excellent",
-            "svm_pred": "Very good",
-            "why": "Positive comments about fresh ingredients and friendly staff conflict with the average rating and criticism of the meat quality."
-        },
-        {
-            "review_id": "b05866a40c",
-            "nb_pred": "Good",
-            "svm_pred": "Very good",
-            "why": "The review praises cleanliness, quick service, and the sandwich, while practical location details add relatively neutral language."
-        },
-        {
-            "review_id": "e2c62e6df6",
-            "nb_pred": "Very good",
-            "svm_pred": "Good",
-            "why": "Strong praise for queso and tortillas is outweighed by extensive criticism of the food, service, and cleanliness."
-        },
-        {
-            "review_id": "8b2e6f779d",
-            "nb_pred": "Very good",
-            "svm_pred": "Bad",
-            "why": "The initially positive expectations contrast sharply with complaints about service, waiting time, food quality, and expensive prices."
-        },
-        {
-            "review_id": "7075cc498a",
-            "nb_pred": "Excellent",
-            "svm_pred": "Very bad",
-            "why": "Positive descriptions of the atmosphere and service contrast with strong criticism of stale sushi, poor flavor, and freshness."
-        }
-    ],
-    "nn_scaling": {
-        "auc_scaled": 0.9004,
-        "auc_unscaled": 0.9002
-    },
-    "nn_decision": "do_not_deploy",
-    "segmentation": {
-        "method": "kmeans",
-        "k": 4,
-        "features": [
-            "log_trips",
-            "mean_fare",
-            "night_share",
-            "cash_share",
-            "failure_rate"
-        ],
-        "scaled": true,
-        "silhouette": 0.2321,
-        "stability_ari": 0.9985,
-        "stability_method": "Mean pairwise ARI across 5 random seeds"
-    },
-    "decision": {
-        "rules_version": "V4",
-        "policy_name": "",
-        "public_holdout": {
-            "n_requests": 0,
-            "capacity": 0,
-            "budget": 0,
-            "n_actions": 0,
-            "total_cost": 0,
-            "est_benefit": {
-                "no_action": 0,
-                "top_risk_contact": 0,
-                "cost_aware": 0,
-                "proposed": 0
-            }
-        },
-        "segments_analysis": {
-            "validation": "",
-            "policy_without_segments_sim": 0,
-            "policy_with_segments_sim": 0,
-            "difference": 0,
-            "difference_std": 0,
-            "claim": "no_difference",
-            "explanation": "",
-            "segment_table": [
-                {
-                    "cluster": 0,
-                    "n_requests": 0,
-                    "mean_est_loss": 0,
-                    "share_actioned": 0
-                }
-            ]
-        },
-        "calibration": {
-            "method": "",
-            "split": "",
-            "brier_before": 0,
-            "brier_after": 0
-        },
-        "uncertainty": {
-            "metric": "recall_at_15",
-            "point": 0,
-            "ci_low": 0,
-            "ci_high": 0,
-            "method": "bootstrap",
-            "n_resamples": 200
-        },
-        "error_by_group": {
-            "group": "pickup_zone_type",
-            "miss_rate": {},
-            "worst_group": ""
-        }
+    "nn": {
+      "auc": 0.9004,
+      "recall_at_15": 0.5877,
+      "hidden_layers": [
+        64,
+        32
+      ],
+      "early_stopping": true
     }
+  },
+  "knn_scaling": "scaled",
+  "investigation": {
+    "recall_before_fix": 0.2696078431372549,
+    "recall_after_fix": 0.673202614379085
+  },
+  "local_k": {
+    "k_selected_on": "train_only",
+    "n_resamples": 5,
+    "delta_cost_mean": 0.0408,
+    "delta_cost_std": 0.0187,
+    "claim": "worse",
+    "mean_k_by_zone_type": {
+      "midtown": 34.16,
+      "airport": 31.65,
+      "new_city": 29.13,
+      "suburb": 27.17,
+      "downtown": 26.44
+    },
+    "failure_case_trip_ids": [
+      121364,
+      121446,
+      122162
+    ],
+    "failure_reasons": [
+      "Trip 121364 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 10/15/15). This small neighborhood contained no failure signal for this request.",
+      "Trip 121446 was a missed failure: Local-k assigned p_fail 0.00, while all three nearest training labels were 0/0/0 (consensus 0.00, 0.00, 0.00, k_i = 5/10/5). This small neighborhood contained no failure signal for this request.",
+      "Trip 122162 was a false alarm: Local-k assigned p_fail 1.00, while all three nearest training labels were 1/1/1 (consensus 1.00, 1.00, 1.00, k_i = 5/5/10). Three neighbors can make a small risky pocket look decisive."
+    ]
+  },
+  "segment_interpretations": {
+    "0": "Frequent Regular Customers: 1,839 customers (35.06%), averaging 8.73 requests and an estimated fare of 97.54, with 7.6% of requests occurring at night.",
+    "1": "Night-Time Customers: 928 customers (17.69%), with 86.0% of requests occurring at night and the highest customer failure rate of 30.6%.",
+    "2": "Premium Non-Cash Customers: 1,321 customers (25.18%), with the highest average estimated fare of 139.47, the lowest cash-payment share of 13.1%, and the lowest failure rate of 14.8%.",
+    "3": "Cash-Dominant Occasional Customers: 1,158 customers (22.07%), averaging 2.31 requests, with 86.9% of requests paid using cash."
+  },
+  "review_disagreements": [
+    {
+      "review_id": "56a453a55f",
+      "nb_pred": "Bad",
+      "svm_pred": "Very bad",
+      "why": "Both models detect strong dissatisfaction, but the SVM gives more weight to emphatic negative expressions such as gross, stale, and disappointment."
+    },
+    {
+      "review_id": "3b5e64d9d5",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "The review is strongly positive overall, although minor complaints about the bike rack and beer selection may justify a slightly lower rating."
+    },
+    {
+      "review_id": "82e8a98b60",
+      "nb_pred": "Very good",
+      "svm_pred": "Excellent",
+      "why": "Repeated praise for tasty food and friendly staff creates strong positive sentiment, making the distinction between the two highest ratings difficult."
+    },
+    {
+      "review_id": "12a0695021",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very good",
+      "why": "Positive comments about fresh ingredients and friendly staff conflict with the average rating and criticism of the meat quality."
+    },
+    {
+      "review_id": "b05866a40c",
+      "nb_pred": "Good",
+      "svm_pred": "Very good",
+      "why": "The review praises cleanliness, quick service, and the sandwich, while practical location details add relatively neutral language."
+    },
+    {
+      "review_id": "e2c62e6df6",
+      "nb_pred": "Very good",
+      "svm_pred": "Good",
+      "why": "Strong praise for queso and tortillas is outweighed by extensive criticism of the food, service, and cleanliness."
+    },
+    {
+      "review_id": "8b2e6f779d",
+      "nb_pred": "Very good",
+      "svm_pred": "Bad",
+      "why": "The initially positive expectations contrast sharply with complaints about service, waiting time, food quality, and expensive prices."
+    },
+    {
+      "review_id": "7075cc498a",
+      "nb_pred": "Excellent",
+      "svm_pred": "Very bad",
+      "why": "Positive descriptions of the atmosphere and service contrast with strong criticism of stale sushi, poor flavor, and freshness."
+    }
+  ],
+  "nn_scaling": {
+    "auc_scaled": 0.9004,
+    "auc_unscaled": 0.9002
+  },
+  "nn_decision": "do_not_deploy",
+  "segmentation": {
+    "method": "kmeans",
+    "k": 4,
+    "features": [
+      "log_trips",
+      "mean_fare",
+      "night_share",
+      "cash_share",
+      "failure_rate"
+    ],
+    "scaled": true,
+    "silhouette": 0.2321,
+    "stability_ari": 0.9985,
+    "stability_method": "Mean pairwise ARI across 5 random seeds"
+  },
+  "decision": {
+    "rules_version": "V4",
+    "policy_name": "",
+    "public_holdout": {
+      "n_requests": 0,
+      "capacity": 0,
+      "budget": 0,
+      "n_actions": 0,
+      "total_cost": 0,
+      "est_benefit": {
+        "no_action": 0,
+        "top_risk_contact": 0,
+        "cost_aware": 0,
+        "proposed": 0
+      }
+    },
+    "segments_analysis": {
+      "validation": "",
+      "policy_without_segments_sim": 0,
+      "policy_with_segments_sim": 0,
+      "difference": 0,
+      "difference_std": 0,
+      "claim": "no_difference",
+      "explanation": "",
+      "segment_table": [
+        {
+          "cluster": 0,
+          "n_requests": 0,
+          "mean_est_loss": 0,
+          "share_actioned": 0
+        }
+      ]
+    },
+    "calibration": {
+      "method": "",
+      "split": "",
+      "brier_before": 0,
+      "brier_after": 0
+    },
+    "uncertainty": {
+      "metric": "recall_at_15",
+      "point": 0,
+      "ci_low": 0,
+      "ci_high": 0,
+      "method": "bootstrap",
+      "n_resamples": 200
+    },
+    "error_by_group": {
+      "group": "pickup_zone_type",
+      "miss_rate": {},
+      "worst_group": ""
+    }
+  }
 }
