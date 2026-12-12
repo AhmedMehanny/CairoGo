@@ -12,33 +12,28 @@ Student ID cells are intentionally blank for the team to fill in.
 
 ### Part 1 — CairoGo Core
 
-| Member | Student ID | Assigned tasks | Supporting notebook |
-| --- | --- | --- | --- |
-| Member 1 |  | Tasks 1–2: data audit, joins, unit shift, leakage, confounding, and missingness. | `notebooks/member1_audit.ipynb`; `notebooks/member1_test.ipynb` |
-| Member 2 |  | Tasks 3 and 6: model comparisons and diagnosis/repair of the recent-period change. | `notebooks/member2_models.ipynb` |
-| Member 3 |  | Tasks 3b and 8: holdout risk ranking and reproducible predictor for new/unusual requests. | `notebooks/member3_prediction.ipynb` |
-| Member 4 |  | Tasks 4 and 7: customer segmentation and review classification. | `notebooks/member4_analysis.ipynb` |
-| Member 5 |  | Task 5: Local-k research and comparison with fixed-k. | `notebooks/member5_local_k.ipynb` |
+| Member   | Student ID | Assigned tasks                                                                            | Supporting notebook                                             |
+| -------- | ---------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Member 1 | 20242016   | Tasks 1–2: data audit, joins, unit shift, leakage, confounding, and missingness.          | `notebooks/member1_audit.ipynb`; `notebooks/member1_test.ipynb` |
+| Member 2 | 20230075   | Tasks 3 and 6: model comparisons and diagnosis/repair of the recent-period change.        | `notebooks/member2_models.ipynb`                                |
+| Member 3 | 20230346   | Tasks 3b and 8: holdout risk ranking and reproducible predictor for new/unusual requests. | `notebooks/member3_prediction.ipynb`                            |
+| Member 4 | 20230039   | Tasks 4 and 7: customer segmentation and review classification.                           | `notebooks/member4_analysis.ipynb`                              |
+| Member 5 |  20230096  | Task 5: Local-k research and comparison with fixed-k.                                     | `notebooks/member5_local_k.ipynb`                               |
 
 ### Part 2 — Decision Policy
 
-| Member | Student ID | Assigned tasks |
-| --- | --- | --- |
-| Member 1 |  | Tasks 2.1–2.5: action eligibility and benefit calculations, capacity and budget limits, unseen-request policy, customer history and decisions, and baseline comparisons. |
-| Member 2 |  | Tasks 2.6–2.9: calibration, Brier scores before/after, bootstrap interval for Recall@15, and missed-failure rates by pickup-zone type. |
-| Member 3 |  | — |
-| Member 4 |  | Tasks 2.10–2.14: segment-free and segment-informed policies, simulated benefit difference and uncertainty, segment action table, and interpretation. |
-| Member 5 |  | — |
+| Student ID | Assigned tasks                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+|  20230346  | Tasks 2.1–2.5: action eligibility and benefit calculations, capacity and budget limits, unseen-request policy, customer history and decisions, and baseline comparisons. |
+|  20230039  | Tasks 2.6–2.9: calibration, Brier scores before/after, bootstrap interval for Recall@15, and missed-failure rates by pickup-zone type.                                   |
+|  20230346  | Tasks 2.10–2.14: segment-free and segment-informed policies, simulated benefit difference and uncertainty, segment action table, and interpretation.                     |
 
 ### Part 3 — Service and Dashboard
 
-| Member | Student ID | Assigned tasks |
-| --- | --- | --- |
-| Member 1 |  | — |
-| Member 2 |  | — |
-| Member 3 |  | Tasks 3.1–3.5: FastAPI service setup, GET `/health`, POST `/predict`, POST `/decide`, and consistency tests. |
-| Member 4 |  | — |
-| Member 5 |  | Tasks 3.6–3.9: Dockerfile/container, dashboard implementation, and summary and screenshot generation. |
+| Student ID | Assigned tasks                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------ |
+| 20230075   | Tasks 3.1–3.5: FastAPI service setup, GET `/health`, POST `/predict`, POST `/decide`, and consistency tests. |
+| 20242016   | Tasks 3.6–3.9: Dockerfile/container, dashboard implementation, and summary and screenshot generation.        |
 
 ## Validation metrics
 
