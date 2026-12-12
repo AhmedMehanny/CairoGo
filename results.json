@@ -216,23 +216,29 @@
       ]
     },
     "calibration": {
-      "method": "",
-      "split": "",
-      "brier_before": 0,
-      "brier_after": 0
+      "method": "Platt scaling (logistic regression on validation log-odds)",
+      "split": "chronological 80/20 model split; first half of the 20% tail fits calibration, second half evaluates",
+      "brier_before": 0.074636,
+      "brier_after": 0.073336
     },
     "uncertainty": {
       "metric": "recall_at_15",
-      "point": 0,
-      "ci_low": 0,
-      "ci_high": 0,
-      "method": "bootstrap",
-      "n_resamples": 200
+      "point": 0.664794,
+      "ci_low": 0.629432,
+      "ci_high": 0.700976,
+      "method": "percentile bootstrap over evaluation requests",
+      "n_resamples": 1000
     },
     "error_by_group": {
       "group": "pickup_zone_type",
-      "miss_rate": {},
-      "worst_group": ""
+      "miss_rate": {
+        "airport": 0.04918,
+        "downtown": 0.293103,
+        "midtown": 0.897436,
+        "new_city": 0.077778,
+        "suburb": 0.063291
+      },
+      "worst_group": "midtown"
     }
   }
 }
