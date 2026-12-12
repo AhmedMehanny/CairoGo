@@ -184,34 +184,58 @@
   },
   "decision": {
     "rules_version": "V4",
-    "policy_name": "",
+    "policy_name": "cost_aware_with_budget_shadow_price(lam=0.2)",
     "public_holdout": {
-      "n_requests": 0,
-      "capacity": 0,
-      "budget": 0,
-      "n_actions": 0,
-      "total_cost": 0,
+      "n_requests": 2905,
+      "capacity": 435,
+      "budget": 8715.0,
+      "n_actions": 357,
+      "total_cost": 8715.0,
       "est_benefit": {
         "no_action": 0,
-        "top_risk_contact": 0,
-        "cost_aware": 0,
-        "proposed": 0
+        "top_risk_contact": 3844.57,
+        "cost_aware": 9469.52,
+        "proposed": 9836.95
       }
     },
     "segments_analysis": {
-      "validation": "",
-      "policy_without_segments_sim": 0,
-      "policy_with_segments_sim": 0,
-      "difference": 0,
-      "difference_std": 0,
+      "validation": "train on trips.csv, decide on recent_labelled.csv (time-ordered), customer history from trips.csv only; cost_aware policy with vs without segment-shrunk loss",
+      "policy_without_segments_sim": 7157.5,
+      "policy_with_segments_sim": 6787.0,
+      "difference": -370.5,
+      "difference_std": 189.42,
       "claim": "no_difference",
-      "explanation": "",
+      "explanation": "Shrinking each customer's estimated loss toward the mean loss of their segment changed many actions but lowered the simulated benefit by less than two bootstrap standard deviations, so segments neither clearly help nor hurt; the loss rule already uses each customer's own history and cluster labels carry no extra decision value.",
       "segment_table": [
         {
+          "cluster": -1,
+          "n_requests": 143,
+          "mean_est_loss": 52.31,
+          "share_actioned": 0.0
+        },
+        {
           "cluster": 0,
-          "n_requests": 0,
-          "mean_est_loss": 0,
-          "share_actioned": 0
+          "n_requests": 1597,
+          "mean_est_loss": 137.74,
+          "share_actioned": 0.1747
+        },
+        {
+          "cluster": 1,
+          "n_requests": 343,
+          "mean_est_loss": 85.1,
+          "share_actioned": 0.102
+        },
+        {
+          "cluster": 2,
+          "n_requests": 442,
+          "mean_est_loss": 91.15,
+          "share_actioned": 0.052
+        },
+        {
+          "cluster": 3,
+          "n_requests": 380,
+          "mean_est_loss": 75.63,
+          "share_actioned": 0.0526
         }
       ]
     },
