@@ -122,6 +122,11 @@ def main():
             "val_recall_at_15": round(recall15, 4),
             "n_train_for_validation": split,
             "n_validation": len(data) - split,
+            "validation_scope": (
+                "Separate deployment-model check: chronological 80/20 split over "
+                "trips.csv plus recent_labelled.csv after request-time repairs; "
+                "distinct from the trips-only cross-model comparison in results.json."
+            ),
             "sklearn_version": sklearn.__version__,
         }, f, indent=2)
     print("Saved model.joblib, preprocessor.joblib, train_report.json")
