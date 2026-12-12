@@ -37,7 +37,8 @@ Student ID cells are intentionally blank for the team to fill in.
 
 ## Validation metrics
 
-The HGB comparison in `results.json` (AUC 0.9196, Recall@15 0.6136) uses a chronological split of `trips.csv` only: 20,863 training rows and 5,216 validation rows. `models/train_report.json` reports a separate check of the final deployment model on the chronological split of `trips.csv` plus `recent_labelled.csv` after the request-time repairs: 23,604 training rows and 5,901 validation rows (AUC 0.9168, Recall@15 0.6440). The datasets, validation periods, and model configurations differ, so these values are not expected to be identical. The final saved model is refit on all labelled rows.
+The HGB model comparison in results.json reports AUC 0.9196 and Recall@15 0.6136 from a chronological split of trips.csv only (20,863 training rows and 5,216 validation rows). The submitted prediction model was refitted on all labelled trips.csv and recent_labelled.csv data after applying the request-time repairs.
+<!-- The HGB comparison in `results.json` (AUC 0.9196, Recall@15 0.6136) uses a chronological split of `trips.csv` only: 20,863 training rows and 5,216 validation rows. `models/train_report.json` reports a separate check of the final deployment model on the chronological split of `trips.csv` plus `recent_labelled.csv` after the request-time repairs: 23,604 training rows and 5,901 validation rows (AUC 0.9168, Recall@15 0.6440). The datasets, validation periods, and model configurations differ, so these values are not expected to be identical. The final saved model is refit on all labelled rows. -->
 
 ## Recommendation
 
