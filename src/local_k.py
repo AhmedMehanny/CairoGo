@@ -272,11 +272,9 @@ def failure_cases(split, test_df, n_cases=3):
     """The trips where Local-k is most clearly wrong: the 2 worst missed failures (they cost 4x)
     and the worst false alarm, with a one-sentence reason built from their actual neighbours."""
     local = split["local"]
-    dist, idx = local.kneighbors(split["X_test"])
+    _, idx = local.kneighbors(split["X_test"])
     p = split["p_local"]
     y = test_df[TARGET].to_numpy()
-    typical_dist = float(np.median(dist.mean(axis=1)))
-    far_cut = float(np.quantile(dist.mean(axis=1), 0.9))
 
     fn = np.where((y == 1) & (p < THRESHOLD))[0]
     fp = np.where((y == 0) & (p >= THRESHOLD))[0]
@@ -309,29 +307,17 @@ def failure_cases(split, test_df, n_cases=3):
         labels = "/".join(str(int(v)) for v in local.y_[nb])
         cons = ", ".join(f"{v:.2f}" for v in local.consensus_[nb])
         ks = "/".join(str(int(v)) for v in local.k_[nb])
-        weather = row["weather"] if pd.notna(row["weather"]) else "missing"
-        trip = (f"This {row['pickup_zone_type']} request from {row['pickup_zone']} "
-                f"({row['distance_km']:.1f} km, surge {row['surge_multiplier']:.1f}, "
-                f"ETA {row['eta_estimate_min']:.0f} min, weather {weather})")
-        far = ""
-        if dist[i].mean() > far_cut:
-            far = (f"; it is also far from every training trip (mean distance {dist[i].mean():.2f} "
-                   f"vs a typical {typical_dist:.2f}), so its 'nearest' trips are not really similar")
+        trip_id = _trip_id(row["trip_id"])
         if y[i] == 1:
-            why = str(row.get("cancel_reason", "")).replace("_", " ")
-            why = f" ({why})" if why and why != "nan" else ""
-            reason = (f"{trip} failed{why} but Local-k gave p_fail {p[i]:.2f}, because its 3 nearest "
-                      f"training trips all completed (labels {labels}, consensus {cons}, k_i = {ks}); "
-                      f"the failure came from a decision made after the request, which the request-time "
-                      f"features cannot see{far}.")
+            reason = (f"Trip {trip_id} was a missed failure: Local-k assigned p_fail {p[i]:.2f}, "
+                      f"while all three nearest training labels were {labels} (consensus {cons}, "
+                      f"k_i = {ks}). This small neighborhood contained no failure signal for this request.")
         else:
-            reason = (f"{trip} completed but Local-k gave p_fail {p[i]:.2f}, because its 3 nearest "
-                      f"training trips had labels {labels} and consensus {cons} (k_i = {ks}); with only "
-                      f"r = 3 neighbours one risky-looking pocket of training data turns this normal "
-                      f"request into a confident false alarm{far}.")
+            reason = (f"Trip {trip_id} was a false alarm: Local-k assigned p_fail {p[i]:.2f}, "
+                      f"while all three nearest training labels were {labels} (consensus {cons}, "
+                      f"k_i = {ks}). Three neighbors can make a small risky pocket look decisive.")
         cases.append({
-            "trip_id": _trip_id(row["trip_id"]), "failed": int(y[i]), "p_local": round(float(p[i]), 3),
-            "pickup_zone": row["pickup_zone"], "zone_type": row["pickup_zone_type"],
+            "trip_id": trip_id, "failed": int(y[i]), "p_local": round(float(p[i]), 3),
             "neighbour_labels": labels, "neighbour_consensus": cons, "neighbour_k_i": ks,
             "reason": reason,
         })

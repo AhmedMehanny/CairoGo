@@ -1,0 +1,12 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.ipynb
+notebooks/
+outputs/
+CairoGo_common/
+CairoGo_pack_v16/
+member1_check.csv
+results.json.backup

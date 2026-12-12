@@ -69,9 +69,9 @@ def main():
 
     X = data[FEATURES].copy()
 
-    # Bad numbers become NaN (the fitted imputer handles them)
+    # Bad or non-finite numbers become NaN (the fitted imputer handles them)
     for column in NUMERIC_FEATURES:
-        X[column] = pd.to_numeric(X[column], errors="coerce")
+        X[column] = pd.to_numeric(X[column], errors="coerce").replace([np.inf, -np.inf], np.nan)
 
     # Zone names: legacy -> official
     for column in ("pickup_zone", "dropoff_zone"):
@@ -79,7 +79,9 @@ def main():
 
     # Distance unit repair (every request on or after SHIFT_DAY)
     request_dates = pd.to_datetime(data["request_ts"], errors="coerce")
-    after_shift = (request_dates >= SHIFT_DAY) | request_dates.isna()
+    if getattr(request_dates.dt, "tz", None) is not None:
+        request_dates = request_dates.dt.tz_localize(None)
+    after_shift = (request_dates >= pd.Timestamp(SHIFT_DAY)) | request_dates.isna()
     X.loc[after_shift, "distance_km"] *= MILES_TO_KM
 
     X_processed = preprocessor.transform(X)
